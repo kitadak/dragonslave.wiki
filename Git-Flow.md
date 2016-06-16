@@ -75,7 +75,7 @@ Date:   Thu Jun 16 00:33:46 2016 -0700
     Stuff
 ```
 
-This is perfectly fine. I'll show you how to clean up those diffs later. Nonetheless, note that these diffs are always at the very front of your timeline. We never want to contaminate our timeline by interspercing other people's work.
+This is perfectly fine. I'll show you how to clean up those diffs later. Nonetheless, note that these diffs are always at the very front of your timeline. We never want to contaminate our timeline by interspersing other people's work.
 
 Now, let's say you've been working on this one file, but your friend tells you that he has updated that file with some extra functionality. One (bad) way to do this is to do a `git pull`. This will get the changes on the main repository and merge them into your timeline. This is a big no-no! This means that your changes will get contaminated with the changes of someone else; not ideal if your changes should be bundled together. While merging squishes the two timelines together, interspecing the diffs according to the time (in the real world) that they are created, a better alternative is something called "rebasing". Rebasing forces all your diffs in front of whatever timeline you are rebasing on top of. This is much better because it means that all your changes stay together, making debugging and bundling your changes much easier. To do you this, run `git pull --rebase`. This will take the changes you made on this timeline and replay them after the newest event in the pulled timeline. If there are conflicts, you can be sure that your changes will not have side effects on someone else's diff.
 
@@ -119,6 +119,10 @@ pick dffb85f Even more stuff
 Sweet; now we want to bundle these all together while giving it a better commit message. This is done by changing the first commit to "r" or "reword", then the ones following to "f" or "fixup". "fixup" will basically merge the commit into the one before it, and "reword" will allow you to create a better commit message. When you submit this, another editor will prompt you for a new commit message (this time, write a good one :laughing:).
 
 Now that everythings bundled nicely, it's time to push your branch. Use `git push origin <branchname>` while on your timeline to create a branch on Github. Then, on Github, create a pull request for your branch. You can request a code review or simply just merge in the branch.
+
+## Code reviews
+
+Now, let's say you push a branch for code review, but revisions are requested. Luckily, all your diffs are already grouped together, so appending to your current timeline and pushing again should be sufficient to resolve those requests.
 
 And that's about it. Happy Git'ing. Make Lina proud!
 
