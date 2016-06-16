@@ -139,7 +139,7 @@ public:
 
 int pow(int n, int p) 
 {
-    // We cane make super short lines tighter by putting
+    // We can make super short lines tighter by putting
     // the contents in the same line
 
     if (p == 1) return n;
