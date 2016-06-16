@@ -118,11 +118,11 @@ pick dffb85f Even more stuff
 
 Sweet; now we want to bundle these all together while giving it a better commit message. This is done by changing the first commit to "r" or "reword", then the ones following to "f" or "fixup". "fixup" will basically merge the commit into the one before it, and "reword" will allow you to create a better commit message. When you submit this, another editor will prompt you for a new commit message (this time, write a good one :laughing:).
 
-Now that everythings bundled nicely, it's time to push your branch. Use `git push origin <branchname>` while on your timeline to create a branch on Github. Then, on Github, create a pull request for your branch. You can request a code review or simply just merge in the branch.
+Now that everythings bundled nicely, it's time to push your branch. Use `git push origin <branchname>` while on your timeline to create a branch on Github. Then, on Github, create a pull request for your branch. You can request a code review or simply just merge in the branch. Remember to delete the remote branch if you do complete the pull request.
 
 ## Code reviews
 
-Now, let's say you push a branch for code review, but revisions are requested. Luckily, all your diffs are already grouped together, so appending to your current timeline and pushing again should be sufficient to resolve those requests.
+Now, let's say you push a branch for code review, but revisions are requested. Luckily, all your diffs are already grouped together, so appending to your current timeline and pushing again should be sufficient to resolve those requests. One aspect we should test out is fixing those commits after getting the diff accepted.
 
 And that's about it. Happy Git'ing. Make Lina proud!
 
