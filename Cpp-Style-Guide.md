@@ -12,7 +12,7 @@ The object type will determine which naming convention we will use:
  - Structs and classes will be ucc
  - Template variables will use ucc
  - Functions, variable names will be lsu
- - Namespaces will be scc
+ - Namespaces will be lsu
 
 We want to differentiate between things that actually take up memory and things that do not. Structs and classes are templates for instances that we need to create, so they are camel case. Functions, local variables actually take up memory so they are lowercase separated underscore. The one nuance to this is namespace; those are lowercase separated underscore because they are note templates for instances either. Furthermore, separated underscore tends to be more readable, e.g. `deliciousApplePie` vs. `delicious_apple_pie`.
 
