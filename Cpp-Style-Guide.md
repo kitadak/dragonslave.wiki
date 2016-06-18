@@ -182,6 +182,12 @@ class OctarineCore
 
 Note the ``\brief`` command above, but it can be omitted -- because I have configured it such that the first sentence (ending in a period) is automatically the brief description. And everything following becomes the detailed description.
 
+Sometimes, you just want brief descriptions (say, after a local variable), or you want the description to go after the member. Simply prepend a ``<`` to the description:
+```
+int num_couriers_killed; /**< ez money */
+int num_trees_cut; //!< this also works
+```
+
 You can also associate a comment block with an entity that is spatially far away. This is especially evident when documenting a file, because you can't put something "before a file". Instead:
 ```
 /** \file app.cpp
