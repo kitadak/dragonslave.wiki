@@ -167,6 +167,32 @@ int really_long_foo_bar_baz_function_of_death()
 ## Line Wrapping
 
 ## Documentation
+We are using [Doxygen](http://www.stack.nl/~dimitri/doxygen/) for our documentation, primarily because it is the de facto standard.
+
+In general, comment blocks documenting a code entity should be placed immediately before or after it. Each code entity's comment block can be thought of as a *brief description* along with a *detailed description*.
+We will use JavaDoc style comment blocks, like so:
+```
+/** \brief A core pickup on Lina.
+ *  Here are some details: it's good on Zeus too.
+ */
+class OctarineCore
+{
+}
+```
+
+Note the ``\brief`` command above, but it can be omitted -- because I have configured it such that the first sentence (ending in a period) is automatically the brief description. And everything following becomes the detailed description.
+
+You can also associate a comment block with an entity that is spatially far away. This is especially evident when documenting a file, because you can't put something "before a file". Instead:
+```
+/** \file app.cpp
+ *  # Brief description here.
+ *  **Details** here.
+ */
+```
+
+Oh yeah -- Markdown support is enabled, so go nuts.
+
+A basic Doxyfile configuration is already in the repo, and it generates HTML documentation. Just do ``make doc`` at the root of the project, and open ``doc/html/index.html`` as the documentation homepage.
 
 ## Headers
 
