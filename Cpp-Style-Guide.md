@@ -182,10 +182,10 @@ class OctarineCore
 
 Note the ``\brief`` command above. It can be omitted, as the configuration sets the first sentence (ending in a period) automatically as the brief description. And everything following becomes the detailed description.
 
-Sometimes, you just want brief descriptions (say, after a local variable), or you want the description to go after the member. Simply prepend a ``<``:
+Sometimes, you just want brief descriptions (say, after a local variable), and the comment on the same line. Simply prepend a ``<``. Instead of JavaDoc, we use special commenting syntax ``//!``
 ```
-int num_couriers_killed; /**< ez money */
-int num_trees_cut; //!< this also works
+int num_couriers_killed; //!< ez money
+int num_trees_cut; /**< can also do this if you want uniformity throughout */
 ```
 
 You can also associate a comment block with an entity that is spatially far away. This is especially evident when documenting a file, because you can't put something "before a file". Instead:
