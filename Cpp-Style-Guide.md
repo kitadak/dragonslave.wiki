@@ -180,9 +180,9 @@ class OctarineCore
 }
 ```
 
-Note the ``\brief`` command above, but it can be omitted -- because I have configured it such that the first sentence (ending in a period) is automatically the brief description. And everything following becomes the detailed description.
+Note the ``\brief`` command above. It can be omitted, as the configuration sets the first sentence (ending in a period) automatically as the brief description. And everything following becomes the detailed description.
 
-Sometimes, you just want brief descriptions (say, after a local variable), or you want the description to go after the member. Simply prepend a ``<`` to the description:
+Sometimes, you just want brief descriptions (say, after a local variable), or you want the description to go after the member. Simply prepend a ``<``:
 ```
 int num_couriers_killed; /**< ez money */
 int num_trees_cut; //!< this also works
