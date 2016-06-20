@@ -16,14 +16,22 @@
 
 # Resources
 ### HP
+
 ### Mana
+
 ### Stamina
+
 ### Gold
+
 ### Items
+
 
 # Non Player Units
 ### "Buildings"
 * Base building mechanic. Start game with bare bones, then use trees to create [teamwide resource](https://www.youtube.com/watch?v=5Y0dGHkAkIY) to build base defence.
+
 ### Jungle Camp Units
+
 ### Creep
+
 ### Bosses
