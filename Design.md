@@ -9,6 +9,9 @@
 
 # Abilities
 * Make most things skill-shot based, even basic attacks are non-homing and stop at a certain distance (ranged heroes only).
+* Upgradable abilities. Create variants of skills dynamically during or before the game (a la Hearts of Iron airplane variants) (e.g. cheapen mana cost, lower cooldown, cybernetic enhancements/augmentations).
+* Different flavours of abilities, alternatives to select from prior to game (a la Street Fighter ultra alternatives). Like aghs but toggle.
+* Have runes a la LoL but not tied to account, tied to a particular game. Activate them before game starts.
 
 #Non Player Units
 ### Jungle Camp Units
