@@ -1,4 +1,4 @@
-# Cpp, now that's hot
+# C++, now that's hot
 
 Just wanted to highlight some code style conventions; please update if you have any suggestions as well.
 
