@@ -90,4 +90,4 @@ window.set_input_manager(queued_input_manager);
 texture_manager.set_image_loader(image_loader);
 ```
 
-While this is similar to dependency injection, but distinguish between the two in that while dependency injection allows two separate subsystems to intermingle, delegation allows a single subsystem to swap in and out interesting behaviors.
+While this is similar to dependency injection, we distinguish between the two in that while dependency injection allows two separate subsystems to intermingle, delegation allows a single subsystem to swap in and out interesting behaviors.
