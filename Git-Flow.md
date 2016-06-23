@@ -20,7 +20,7 @@ Here's an example of a Git config
     b = branch
     ci = commit
     co = checkout
-    cp = cherrypick
+    cp = cherry-pick
     dc = diff --cached
     df = diff
     rb = rebase
