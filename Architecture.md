@@ -38,16 +38,16 @@ That way, when we wanted to start up the program, we simply call the functions:
 
 ```
 // Initialize all subsystems
-graphics_subsystem.start_up();
-audio_subsystem.start_up();
-ai_subsystem.start_up();
+graphics_subsystem.init();
+audio_subsystem.init();
+ai_subsystem.init();
 ...
 
 // Destroy all subsystems
 ...
-ai_subsystem.shut_down();
-audio_subsystem.shut_down();
-graphics_subsystem.shut_down();
+ai_subsystem.destroy();
+audio_subsystem.destroy();
+graphics_subsystem.destroy();
 ```
 
 Take note that we destroy systems in the reverse order they were constructed. Dreadfully simple, easy to maintain, and solves the problems we want to.
