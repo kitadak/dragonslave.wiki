@@ -16,7 +16,7 @@ All the good things in a game engine without the ruthless maintainence.
 
 ## System management
 
-### Initialization and destruction
+### Start up and tear down
 
 There are many systems in a game, each with resources that need to be initialized and cleaned up. In the usual RAII C++ model, initialization is usually left in the constructor, and cleanup, in the destructor. Nonetheless, for a game engine, there are many systems that have to coordinate when they are constructed and destructed. This is not easily done with the usual constructor and destrustor without `new` or `delete`, C++ operators that we generally want to avoid in modern C++. As a result, a much simpler alternative is to create function calls that cause initialization and clean up.
 
@@ -38,16 +38,16 @@ That way, when we wanted to start up the program, we simply call the functions:
 
 ```
 // Initialize all subsystems
-graphics_subsystem.init();
-audio_subsystem.init();
-ai_subsystem.init();
+graphics_subsystem.start_up();
+audio_subsystem.start_up();
+ai_subsystem.start_up();
 ...
 
 // Destroy all subsystems
 ...
-ai_subsystem.destroy();
-audio_subsystem.destroy();
-graphics_subsystem.destroy();
+ai_subsystem.shut_down();
+audio_subsystem.shut_down();
+graphics_subsystem.shut_down();
 ```
 
 Take note that we destroy systems in the reverse order they were constructed. Dreadfully simple, easy to maintain, and solves the problems we want to.
