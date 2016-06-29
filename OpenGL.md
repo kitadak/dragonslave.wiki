@@ -65,6 +65,7 @@ int main(int argc, char** argv)
     return 0;
 }
 ```
+We use `g++ main.cpp -lGL -lGLEW -lglfw -o main` to compile this baby.
 
 Okay, so what just happened? Well, we first initialize our window handling system, GLFW. After that, we configured the GL context we wanted to create. In this case, we are using an OpenGL 3.3 context with core profile. This means we're working with modern OpenGL, baby! Then we initialize our extension wrangler, GLEW. The `glewExperimental` flag has to be set for some operating systems to compile. Finally, we return, closing all windows. After that, we look until the window closed. This prevents the program from immediately terminating, so we can actually see the fruits of our labor.
 
@@ -176,4 +177,35 @@ Place the following under `GL setup code`.
     glBufferData(GL_ARRAY_BUFFER, sizeof(cube_vertices), cube_vertices, GL_STATIC_DRAW);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, element_buffer);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_indices), cube_indices, GL_STATIC_READ);
+```
+
+This simply defines 2 arrays (one for positions, another for elements) on the CPU and sends them to the GPU through these Vertex Buffer objects.
+
+Next, we need to define the Model, View, and Projection matrices. For this purpose, we will use a library called GLM, which provides some nice methods to do this for us. On the includes section, append:
+
+```
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+```
+
+Let's define the model matrix first. For now, we probably do not want to move our cube just yet, so we'll define the model matrix as the identity matrix.
+
+```
+glm::mat4 model {1.f};
+```
+
+Next, for our view matrix, we want to put the camera back a little, and point it towards our cube (i.e. the origin). To do this, we use the `glm::lookAt` method. This method takes in three parameters. The first is the position of the camera; the second is the target of the camera; the third is the upward direction of the camera.
+
+```
+glm::mat4 view = glm::lookAt(
+    glm::vec3{0.f, 0.f, 10.f},
+    glm::vec3{0.f, 0.f, 0.f},
+    glm::vec3{0.f, 1.f, 0.f});
+```
+
+Finally, we want to define the projection matrix. We use `glm::perspective` to define it. This method takes in four parameters. The first is the field of view in the Y-direction; the second the aspect ratio between the X and Y axes; the third is how near triangles can be before we clip them out; the fourth is how far triangles can be before we clip them out.
+
+```
+float aspect = static_cast<float>(window_width) / window_height;
+glm::mat4 projection = glm::perspective(1.f, aspect, 0.1f, 100.f);
 ```
