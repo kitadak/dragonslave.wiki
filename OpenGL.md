@@ -310,7 +310,7 @@ and enable depth testing.
 glEnable(GL_DEPTH_TEST);
 ```
 
-Cool, now that all of that is setup, we can move onto the `Interest graphics` part of this. As it turns out, while there is a lot of setup, drawing in modern OpenGL is a breeze. Simple add the following code below the `Interesting graphics` comment.
+Cool, now that all of that is setup, we can move onto the `Interest graphics` part of this. As it turns out, while there is a lot of setup, drawing in modern OpenGL is a breeze. Simply add the following code below the `Interesting graphics` comment.
 
 ```cpp
 glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);                                                                                                                       
