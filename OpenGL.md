@@ -330,3 +330,151 @@ Finally, just for fun, we'll make the cube rotate. Add the following line after 
 ```cpp
 model = glm::rotate(glm::mat4{1.f}, 0.01f, glm::vec3{0.f, 1.f, 0.f}) * model;
 ```
+
+This is what the final code should look like:
+
+```
+#include <iostream>
+#include <cstring>
+#include <GL/glew.h>
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+
+int window_width = 800;
+int window_height = 600;
+const char* window_title = "Quick and Dirty";
+GLFWwindow* window = nullptr;
+
+int main(int argc, char** argv)
+{
+    if (!glfwInit()) {
+        std::cerr << "Failed to initialize GLFW" << std::endl;
+        return -1;
+    }
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_DOUBLEBUFFER, 1);
+    window = glfwCreateWindow(window_width, window_height, window_title, nullptr, nullptr); 
+    if (!window) {
+        std::cerr << "Failed to create window" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
+    glfwMakeContextCurrent(window);
+    glewExperimental = 1;
+    if (glewInit() != GLEW_OK) {
+        std::cerr << "Failed to initialize GLEW" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
+    glGetError();
+    // GL setup code
+    GLuint position_buffer = 0u;
+    GLuint element_buffer = 0u;
+    glGenBuffers(1, &position_buffer);
+    glGenBuffers(1, &element_buffer);
+    const GLfloat cube_vertices [] = {
+        -1.f,  1.f,  1.f,
+         1.f,  1.f,  1.f,
+         1.f,  1.f, -1.f,
+        -1.f,  1.f, -1.f,
+        -1.f, -1.f,  1.f,
+         1.f, -1.f,  1.f,
+         1.f, -1.f, -1.f,
+        -1.f, -1.f, -1.f
+    };
+    const GLuint cube_indices [] = {
+        0, 1, 2, 0, 2, 3,
+        7, 6, 5, 7, 5, 4,
+        4, 5, 1, 4, 1, 0,
+        5, 6, 2, 5, 2, 1,
+        6, 7, 3, 6, 3, 2,
+        7, 4, 0, 7, 0, 3
+    };
+    glBindBuffer(GL_ARRAY_BUFFER, position_buffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(cube_vertices), cube_vertices, GL_STATIC_DRAW);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, element_buffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_indices), cube_indices, GL_STATIC_READ);
+    GLuint vertex_array = 0u;
+    glGenVertexArrays(1, &vertex_array);
+    glBindVertexArray(vertex_array);
+    glEnableVertexAttribArray(0);
+    // Position buffer already bound
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    glm::mat4 model {1.f};
+    glm::mat4 view = glm::lookAt(
+        glm::vec3{0.f, 5.f, 10.f},
+        glm::vec3{0.f, 0.f, 0.f},
+        glm::vec3{0.f, 1.f, 0.f});
+    float aspect = static_cast<float>(window_width) / window_height;
+    glm::mat4 projection = glm::perspective(1.f, aspect, 0.1f, 100.f);
+    const GLchar* vertex_shader_source =
+        "#version 330 core\n"
+        "layout(location=0) in vec3 position;\n"
+        "uniform mat4 model;\n"
+        "uniform mat4 view;\n"
+        "uniform mat4 projection;\n"
+        "void main() { gl_Position = projection * view * model * vec4(position, 1); }\n";
+    GLint vertex_shader_source_length = strlen(vertex_shader_source);
+    GLuint vertex_shader = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(vertex_shader, 1, &vertex_shader_source, &vertex_shader_source_length);
+    glCompileShader(vertex_shader);
+    GLint is_vertex_shader_compiled = 0;
+    glGetShaderiv(vertex_shader, GL_COMPILE_STATUS, &is_vertex_shader_compiled);
+    if (!is_vertex_shader_compiled) {
+        std::cerr << "Failed to compile vertex shader" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
+    const GLchar* fragment_shader_source =
+        "#version 330 core\n"
+        "out vec4 frag_color;\n"
+        "void main() { frag_color = vec4(0.4, 0.6, 1., 1.); }\n";
+    GLint fragment_shader_source_length = strlen(fragment_shader_source);
+    GLuint fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(fragment_shader, 1, &fragment_shader_source, &fragment_shader_source_length);
+    glCompileShader(fragment_shader);
+    GLint is_fragment_shader_compiled = 0;
+    glGetShaderiv(fragment_shader, GL_COMPILE_STATUS, &is_fragment_shader_compiled);
+    if (!is_vertex_shader_compiled) {
+        std::cerr << "Failed to compile fragment shader" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
+    GLuint shader_program = glCreateProgram();
+    glAttachShader(shader_program, vertex_shader);
+    glAttachShader(shader_program, fragment_shader);
+    glLinkProgram(shader_program);
+    GLint is_shader_program_linked = 0;
+    glGetProgramiv(shader_program, GL_LINK_STATUS, &is_shader_program_linked);
+    if (!is_shader_program_linked) {
+        std::cerr << "Failed to link shader program" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
+    GLuint model_location = glGetUniformLocation(shader_program, "model");
+    GLuint view_location = glGetUniformLocation(shader_program, "view");
+    GLuint projection_location = glGetUniformLocation(shader_program, "projection");
+    glViewport(0, 0, window_width, window_height);
+    glEnable(GL_DEPTH_TEST);
+    while (!glfwWindowShouldClose(window)) {
+        glfwPollEvents();
+        // Interesting graphics
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        glUseProgram(shader_program);
+        glBindVertexArray(vertex_array);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, element_buffer);
+        glUniformMatrix4fv(model_location, 1, GL_FALSE, glm::value_ptr(model));
+        glUniformMatrix4fv(view_location, 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(projection_location, 1, GL_FALSE, glm::value_ptr(projection));
+        glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, 0);
+        glfwSwapBuffers(window);
+        model = glm::rotate(glm::mat4{1.f}, 0.01f, glm::vec3{0.f, 1.f, 0.f}) * model;
+    }
+    glfwTerminate();
+    return 0;
+}
+```
