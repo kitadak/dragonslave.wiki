@@ -115,7 +115,7 @@ This one is tricky to interpret. Nonetheless, we are basically doing a shear wit
  0   0   0   1
 ```
 
-And that's it! Those are the primary matrix transformations you need to be dangerous. Note that matrix operations can be chained together, i.e. given a rotation R,  shearing H, scaling S, and translation T, they can be applied to vertex x as TRHSx. This means we do the shearing first, then scaling, then the rotation, and finally the transformation. For most graphical problems, this is the general ordering is probably idea. Nonetheless, the reasoning behind the ordering is that scaling and shearing are done in relative to the original model, not the rotated model, rotation is done with respect to the original of the original model, not that of the translated model.
+And that's it! Those are the primary matrix transformations you need to be dangerous. Note that matrix operations can be chained together, i.e. given a rotation R,  shearing H, scaling S, and translation T, they can be applied to vertex x as TRHSx. This means we do the shearing first, then scaling, then the rotation, and finally the transformation. For most graphical problems, this general ordering is probably ideal. Nonetheless, the reasoning behind the ordering is that scaling and shearing are done in relative to the original model, not the rotated model, rotation is done with respect to the original of the original model, not that of the translated model.
 
 ## The Right Hand Rule
 
