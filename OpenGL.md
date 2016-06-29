@@ -274,7 +274,7 @@ if (!is_vertex_shader_compiled) {
 }
 ```
 
-Next, we need to create a shader program that ties these two shaders together. We do this with the following code:
+Next, we need to create a __Shader Program__ that ties these two shaders together. We do this with the following code:
 
 ```cpp
 GLuint shader_program = glCreateProgram();                                                                                                                                
