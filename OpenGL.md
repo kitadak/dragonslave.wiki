@@ -267,7 +267,7 @@ glShaderSource(fragment_shader, 1, &fragment_shader_source, &fragment_shader_sou
 glCompileShader(fragment_shader);
 GLint is_fragment_shader_compiled = 0;
 glGetShaderiv(fragment_shader, GL_COMPILE_STATUS, &is_fragment_shader_compiled);
-if (!is_vertex_shader_compiled) {
+if (!is_fragment_shader_compiled) {
     std::cerr << "Failed to compile fragment shader" << std::endl;
     glfwTerminate();
     return -1;
@@ -439,7 +439,7 @@ int main(int argc, char** argv)
     glCompileShader(fragment_shader);
     GLint is_fragment_shader_compiled = 0;
     glGetShaderiv(fragment_shader, GL_COMPILE_STATUS, &is_fragment_shader_compiled);
-    if (!is_vertex_shader_compiled) {
+    if (!is_fragment_shader_compiled) {
         std::cerr << "Failed to compile fragment shader" << std::endl;
         glfwTerminate();
         return -1;
