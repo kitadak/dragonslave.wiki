@@ -479,4 +479,4 @@ int main(int argc, char** argv)
 }
 ```
 
-[Imgur](http://i.imgur.com/AWVH2X6.png)
+![Final result](http://i.imgur.com/AWVH2X6.png)
