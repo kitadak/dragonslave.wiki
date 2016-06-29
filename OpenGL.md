@@ -150,3 +150,30 @@ For our purposes, we want to create two vertex buffers:
  - Another to store the order of vertices to draw
 
 Place the following under `GL setup code`.
+
+```
+    glGenBuffers(1, &position_buffer);
+    glGenBuffers(1, &element_buffer);
+    const GLfloat cube_vertices [] = {
+        -1.f,  1.f,  1.f,
+         1.f,  1.f,  1.f,
+         1.f,  1.f, -1.f,
+        -1.f,  1.f, -1.f,
+        -1.f, -1.f,  1.f,
+         1.f, -1.f,  1.f,
+         1.f, -1.f, -1.f,
+        -1.f, -1.f, -1.f
+    };
+    const GLuint cube_indices [] = {
+        0, 1, 2, 0, 2, 3,
+        7, 6, 5, 7, 5, 4,
+        4, 5, 1, 4, 1, 0,
+        5, 6, 2, 5, 2, 1,
+        6, 7, 3, 6, 3, 2,
+        7, 4, 0, 7, 0, 3
+    };
+    glBindBuffer(GL_ARRAY_BUFFER, position_buffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(cube_vertices), cube_vertices, GL_STATIC_DRAW);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, element_buffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_indices), cube_indices, GL_STATIC_READ);
+```
