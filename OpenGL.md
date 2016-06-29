@@ -333,7 +333,7 @@ model = glm::rotate(glm::mat4{1.f}, 0.01f, glm::vec3{0.f, 1.f, 0.f}) * model;
 
 This is what the final code should look like:
 
-```
+```cpp
 #include <iostream>
 #include <cstring>
 #include <GL/glew.h>
