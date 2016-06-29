@@ -18,7 +18,7 @@ We want to differentiate between things that actually take up memory and things 
 
 Examples:
 
-```
+```cpp
 // Defines and constants need to be usu
 
 #define MAX(a, b) ((a)>(b)?(a):(b))
@@ -66,7 +66,7 @@ int bar()
 
 Next, we aim to distinguish between private vs. public instance functions and variables. To do so, private entities are appended with an extra '_'.
 
-```
+```cpp
 class Cat 
 {
 public:
@@ -96,7 +96,7 @@ much more easily.
 
 Examples:
 
-```
+```cpp
 // Namespaces are nice and compact
 namespace apple {
   float PI = 3.1415f;
@@ -171,7 +171,8 @@ We are using [Doxygen](http://www.stack.nl/~dimitri/doxygen/) for our documentat
 
 In general, comment blocks documenting a code entity should be placed immediately before or after it. Each code entity's comment block can be thought of as a *brief description* along with a *detailed description*.
 We will use JavaDoc style comment blocks, like so:
-```
+
+```cpp
 /** \brief A core pickup on Lina.
  *  Here are some details: it's good on Zeus too.
  */
@@ -183,7 +184,8 @@ class OctarineCore
 Note the ``\brief`` command above. It can be omitted, as the configuration sets the first sentence (ending in a period) automatically as the brief description. And everything following becomes the detailed description.
 
 Sometimes, you just want brief descriptions (say, after a local variable), and the comment on the same line. Simply prepend a ``<``. Instead of JavaDoc, we use special commenting syntax ``//!``
-```
+
+```cpp
 int num_couriers_killed; //!< ez money
 int num_trees_cut; /**< can also do this if you want uniformity throughout */
 ```
