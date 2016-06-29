@@ -68,7 +68,7 @@ int main(int argc, char** argv)
 ```
 We use `g++ main.cpp -lGL -lGLEW -lglfw -o main` to compile this baby.
 
-Okay, so what just happened? Well, we first initialize our window handling system, GLFW. After that, we configured the GL context we wanted to create. In this case, we are using an OpenGL 3.3 context with core profile. This means we're working with modern OpenGL, baby! Then we initialize our extension wrangler, GLEW. The `glewExperimental` flag has to be set for some operating systems to compile. Finally, we return, closing all windows. After that, we look until the window closed. This prevents the program from immediately terminating, so we can actually see the fruits of our labor.
+Okay, so what just happened? Well, we first initialize our window handling system, GLFW. After that, we configured the GL context we wanted to create. In this case, we are using an OpenGL 3.3 context with core profile. This means we're working with modern OpenGL, baby! Then we initialize our extension wrangler, GLEW. The `glewExperimental` flag has to be set for some operating systems. Finally, we return, closing all windows. After that, we look until the window closed. This prevents the program from immediately terminating, so we can actually see the fruits of our labor.
 
 Cool, let's now take a quick look at the graphics pipeline before we start any real graphics code.
 
