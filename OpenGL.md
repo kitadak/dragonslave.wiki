@@ -151,7 +151,7 @@ For our purposes, we want to create two vertex buffers:
 
 Place the following under `GL setup code`.
 
-```
+```cpp
     glGenBuffers(1, &position_buffer);
     glGenBuffers(1, &element_buffer);
     const GLfloat cube_vertices [] = {
